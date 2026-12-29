@@ -47,19 +47,13 @@
         section { border-top: 1px solid var(--rule); padding: 1.8rem 0 2rem; }
         h2 { font-size: 1.8rem; margin-bottom: 1rem; }
         .research { font: 1.23rem/1.6 Georgia, serif; }
-        ol { margin: 0; padding: 0; list-style: none; }
-        li { display: grid; grid-template-columns: 4rem 1fr; gap: .5rem; }
-        li + li { margin-top: 1.45rem; }
-        time { color: var(--link); font-variant-numeric: tabular-nums; }
-        h3 { margin: 0 0 .25rem; line-height: 1.45; font-size: 1.06rem; font-weight: 600; }
-        li p, .education { color: var(--muted); }
+        .education { color: var(--muted); }
         li a { white-space: nowrap; }
         .education p + p { margin-top: .65rem; }
         @media (max-width: 39rem) {
             header { grid-template-columns: 1fr; gap: 1rem; padding: 2rem 0; }
             img { grid-row: 1; width: 7.5rem; }
             .links { column-gap: 1rem; }
-            li { grid-template-columns: 1fr; gap: .15rem; }
         }
     </style>
 </head>
@@ -81,43 +75,6 @@
     <section>
         <h2>Research</h2>
         <p class="research">I develop and analyze numerical methods for partial differential equations. My work focuses on structure-preserving discretizations, multiscale finite element methods, and physics-informed machine learning for hyperbolic conservation laws.</p>
-    </section>
-    <section>
-        <h2>Selected papers</h2>
-        <ol>
-            <li>
-                <time datetime="2026">2026</time>
-                <div>
-                    <h3>A neural network method for scalar conservation laws with convergence rates for shock waves</h3>
-                    <p>Jiachuan Cao, Buyang Li, and Hao Li</p>
-                    <p>Preprint · <a href="https://arxiv.org/abs/2604.27458">arXiv:2604.27458</a></p>
-                </div>
-            </li>
-            <li>
-                <time datetime="2026">2026</time>
-                <div>
-                    <h3>Stable localized orthogonal decomposition in Raviart–Thomas spaces</h3>
-                    <p>Patrick Henning, Hao Li, and Timo Sprekeler</p>
-                    <p><cite>IMA Journal of Numerical Analysis</cite> · <a href="https://doi.org/10.1093/imanum/drag048">DOI</a> · <a href="https://arxiv.org/abs/2504.18322">arXiv:2504.18322</a></p>
-                </div>
-            </li>
-            <li>
-                <time datetime="2025">2025</time>
-                <div>
-                    <h3>A monotone <i>Q</i><sup>1</sup> finite element method for anisotropic elliptic equations</h3>
-                    <p>Hao Li and Xiangxiong Zhang</p>
-                    <p><cite>Beijing Journal of Pure and Applied Mathematics</cite> · <a href="https://doi.org/10.4310/BPAM.250414233812">DOI</a> · <a href="https://arxiv.org/abs/2310.16274">arXiv:2310.16274</a></p>
-                </div>
-            </li>
-            <li>
-                <time datetime="2024">2024</time>
-                <div>
-                    <h3>A high order accurate bound-preserving compact finite difference scheme for two-dimensional incompressible flow</h3>
-                    <p>Hao Li and Xiangxiong Zhang</p>
-                    <p><cite>Communications on Applied Mathematics and Computation</cite> · <a href="https://doi.org/10.1007/s42967-022-00227-9">DOI</a> · <a href="https://arxiv.org/abs/2310.16171">arXiv:2310.16171</a></p>
-                </div>
-            </li>
-        </ol>
     </section>
     <section class="education">
         <h2>Education</h2>
