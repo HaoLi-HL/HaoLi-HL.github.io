@@ -9,78 +9,238 @@
     <link rel="canonical" href="https://haoli-hl.github.io/">
     <style>
         :root {
-            --ink: #152a40;
-            --muted: #495f71;
-            --link: #075e77;
-            --rule: #d4dfe3;
+            --bg: #f3f6fc;
+            --card: #ffffff;
+            --text: #14243e;
+            --muted: #495c74;
+            --accent: #164cb4;
+            --accent-soft: #edf4ff;
+            --border: #dce5f2;
+            --shadow: 0 6px 24px rgba(26, 58, 107, 0.055);
+            --radius: 18px;
         }
+
         * { box-sizing: border-box; }
+
         body {
             margin: 0;
-            color: var(--ink);
-            background: #fbfcfc;
-            font: 1rem/1.6 system-ui, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.65;
+            min-height: 100vh;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 8% 0%, #e5eaff, transparent 48%),
+                radial-gradient(circle at 98% 12%, #dceeff, transparent 42%),
+                var(--bg);
         }
-        main {
-            max-width: 58rem;
-            margin: auto;
-            padding: 0 clamp(1.25rem, 5vw, 3rem) 3rem;
+
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 20px 24px;
         }
-        a { color: var(--link); text-underline-offset: .22em; }
-        a:hover { color: #92372c; }
-        a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-        header {
-            border-top: 5px solid var(--link);
+
+        .hero,
+        section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .hero {
             display: grid;
-            grid-template-columns: 1fr 11rem;
+            grid-template-columns: 218px minmax(0, 1fr);
+            gap: clamp(28px, 4vw, 46px);
             align-items: center;
-            gap: 2rem;
-            padding: 3rem 0;
+            padding: 28px 32px;
         }
-        img { width: 100%; height: auto; display: block; }
-        h1, h2 { font-family: Georgia, serif; font-weight: 500; margin: 0; line-height: 1.15; }
-        h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); }
-        h1 span { font-size: .53em; margin-left: .3em; color: var(--muted); white-space: nowrap; }
-        p { margin: 0; }
-        .role { font-weight: 600; font-size: 1.1rem; margin-top: .7rem; }
-        .links { display: flex; flex-wrap: wrap; gap: .5rem 1.35rem; margin-top: 1rem; }
-        section { border-top: 1px solid var(--rule); padding: 1.8rem 0 2rem; }
-        h2 { font-size: 1.8rem; margin-bottom: 1rem; }
-        .research { font: 1.23rem/1.6 Georgia, serif; }
-        .education { color: var(--muted); }
-        li a { white-space: nowrap; }
-        .education p + p { margin-top: .65rem; }
-        @media (max-width: 39rem) {
-            header { grid-template-columns: 1fr; gap: 1rem; padding: 2rem 0; }
-            img { grid-row: 1; width: 7.5rem; }
-            .links { column-gap: 1rem; }
+
+        .hero img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(17, 37, 76, 0.12);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            line-height: 1.25;
+            letter-spacing: -0.035em;
+        }
+
+        .role {
+            margin: 6px 0 0;
+            font-size: 1.12rem;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            margin: 1px 0 0;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .links a {
+            display: inline-flex;
+            align-items: center;
+            background: var(--accent-soft);
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .94rem;
+            padding: 7px 15px;
+            border-radius: 999px;
+            border: 1px solid #cddffb;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .links a::after {
+            content: "";
+            width: 0.48em;
+            height: 0.48em;
+            margin-left: 0.65em;
+            border-top: 1.5px solid;
+            border-right: 1.5px solid;
+            background: linear-gradient(135deg, transparent 43%, currentColor 44% 56%, transparent 57%);
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .links a:hover,
+        .links a:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(29, 78, 216, 0.18);
+            background: #dfecff;
+        }
+
+        .contact {
+            margin: 12px 0 0;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .contact a {
+            color: var(--accent);
+            text-underline-offset: 3px;
+        }
+
+        .content {
+            display: grid;
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        section {
+            padding: 22px 32px 24px;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            color: #154598;
+            letter-spacing: -0.015em;
+            font-size: 1.3rem;
+        }
+
+        section p { margin: 0; }
+        .years { white-space: nowrap; }
+        li::marker { color: #5685cc; }
+
+        ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        li + li {
+            margin-top: 4px;
+        }
+
+        footer {
+            margin-top: 18px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 780px) {
+            .page {
+                padding: 18px 14px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                text-align: center;
+                padding: 24px 14px;
+                gap: 16px;
+            }
+
+            .hero img {
+                width: min(180px, 48vw);
+            }
+
+            section { padding: 18px 21px 21px; }
+            .content { gap: 14px; margin-top: 14px; }
+            .subtitle { text-wrap: balance; }
+            .links a { padding: 7px 11px; font-size: .88rem; }
+            .links {
+                gap: 8px;
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
         }
     </style>
 </head>
 <body>
-<main>
-    <header>
-        <div>
-            <h1>Hao Li <span lang="zh-Hans">李浩</span></h1>
-            <p class="role">Research Assistant Professor</p>
-            <p>Department of Applied Mathematics<br>The Hong Kong Polytechnic University</p>
-            <div class="links">
-                <a href="mailto:hao94.li@polyu.edu.hk">hao94.li@polyu.edu.hk</a>
-                <a href="https://www.polyu.edu.hk/ama/people/academic-staff/dr-li-hao/">PolyU profile</a>
-                <a href="https://scholar.google.com/citations?user=bXakkPIAAAAJ">Google Scholar</a>
+    <main class="page">
+        <header class="hero">
+            <img src="photo.svg" alt="Portrait of Hao Li" width="920" height="1150">
+            <div>
+                <h1>Hao Li</h1>
+                <p class="role">Research Assistant Professor</p>
+                <p class="subtitle">Department of Applied Mathematics<br>The Hong Kong Polytechnic University</p>
+                <div class="links">
+                    <a href="https://www.polyu.edu.hk/ama/people/academic-staff/dr-li-hao/" target="_blank" rel="noopener noreferrer">PolyU Profile</a>
+                    <a href="https://scholar.google.com/citations?user=bXakkPIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+                </div>
+                <p class="contact">Contact: <a href="mailto:hao94.li@polyu.edu.hk">hao94.li@polyu.edu.hk</a></p>
             </div>
+        </header>
+
+        <div class="content">
+            <section>
+                <h2>Background</h2>
+                <ul>
+                    <li><strong>Ph.D. in Applied Mathematics</strong>, Purdue University <span class="years">(2016–2021)</span>, Advisor: Prof. Xiangxiong Zhang.</li>
+                    <li><strong>B.S. in Mathematics</strong>, University of Science and Technology of China <span class="years">(2012–2016)</span>.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Research Interests</h2>
+                <p>I develop and analyze numerical methods for partial differential equations. My work focuses on structure-preserving numerical methods and physics-informed machine learning for hyperbolic conservation laws.</p>
+            </section>
         </div>
-        <img src="photo.svg" width="920" height="1150" alt="Portrait of Hao Li">
-    </header>
-    <section>
-        <h2>Research</h2>
-        <p class="research">I develop and analyze numerical methods for partial differential equations. My work focuses on structure-preserving numerical methods and physics-informed machine learning for hyperbolic conservation laws.</p>
-    </section>
-    <section class="education">
-        <h2>Education</h2>
-        <p>Ph.D. in Applied Mathematics, Purdue University (2016–2021)<br>Advisor: Prof. Xiangxiong Zhang</p>
-        <p>B.S. in Mathematics, University of Science and Technology of China (2012–2016)</p>
-    </section>
-</main>
+
+        <footer>© Hao Li</footer>
+    </main>
 </body>
 </html>
