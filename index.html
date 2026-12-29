@@ -133,7 +133,8 @@
             font-size: 0.96rem;
         }
 
-        .contact a {
+        .contact a,
+        .publications a {
             color: var(--accent);
             text-underline-offset: 3px;
         }
@@ -167,6 +168,20 @@
         li + li {
             margin-top: 4px;
         }
+
+        .publications p + p {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .publications a {
+            font-weight: 500;
+            text-decoration-color: #a8bfe8;
+        }
+
+        .publications a:hover { text-decoration-color: currentColor; }
+        .publications cite { color: var(--muted); }
 
         footer {
             margin-top: 18px;
@@ -237,6 +252,20 @@
             <section>
                 <h2>Research Interests</h2>
                 <p>I develop and analyze numerical methods for partial differential equations. My work focuses on structure-preserving numerical methods and physics-informed machine learning for hyperbolic conservation laws.</p>
+            </section>
+
+            <section class="publications">
+                <h2>Selected Publications</h2>
+                <p>
+                    Jiachuan Cao, Buyang Li, and <strong>Hao Li</strong>.<br>
+                    <a href="https://arxiv.org/abs/2604.27458" target="_blank" rel="noopener noreferrer">A neural network method for scalar conservation laws with convergence rates for shock waves</a>.<br>
+                    <cite>arXiv preprint</cite>, 2026.
+                </p>
+                <p>
+                    Patrick Henning, <strong>Hao Li</strong>, and Timo Sprekeler.<br>
+                    <a href="https://doi.org/10.1093/imanum/drag048" target="_blank" rel="noopener noreferrer">Stable localized orthogonal decomposition in Raviart–Thomas spaces</a>.<br>
+                    <cite>IMA Journal of Numerical Analysis</cite>, 2026.
+                </p>
             </section>
         </div>
 
