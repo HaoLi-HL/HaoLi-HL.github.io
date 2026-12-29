@@ -1,207 +1,128 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal homepage of Hao Li, Research Assistant Professor at The Hong Kong Polytechnic University.">
-    <title>Hao Li | Personal Website</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hao Li | Applied Mathematics | PolyU</title>
+    <meta name="description" content="Hao Li, Research Assistant Professor at The Hong Kong Polytechnic University. Numerical analysis, scientific computing and physics-informed machine learning.">
+    <link rel="canonical" href="https://haoli-hl.github.io/">
     <style>
         :root {
-            --bg: #f3f6fb;
-            --card: #ffffff;
-            --text: #111827;
-            --muted: #4b5563;
-            --accent: #1d4ed8;
-            --accent-soft: #dbeafe;
-            --border: #e5e7eb;
-            --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-            --radius: 18px;
+            --ink: #152a40;
+            --muted: #495f71;
+            --link: #075e77;
+            --rule: #d4dfe3;
         }
-
         * { box-sizing: border-box; }
-
         body {
             margin: 0;
-            font-family: "Inter", "Segoe UI", Arial, sans-serif;
-            line-height: 1.7;
-            color: var(--text);
-            background:
-                radial-gradient(circle at 10% 0%, #e0e7ff, transparent 40%),
-                radial-gradient(circle at 95% 10%, #dbeafe, transparent 35%),
-                var(--bg);
+            color: var(--ink);
+            background: #fbfcfc;
+            font: 1rem/1.6 system-ui, sans-serif;
         }
-
-        .page {
-            max-width: 960px;
-            margin: 44px auto;
-            padding: 0 20px 36px;
+        main {
+            max-width: 58rem;
+            margin: auto;
+            padding: 0 clamp(1.25rem, 5vw, 3rem) 3rem;
         }
-
-        .hero,
-        section {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-        }
-
-        .hero {
+        a { color: var(--link); text-underline-offset: .22em; }
+        a:hover { color: #92372c; }
+        a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+        header {
+            border-top: 5px solid var(--link);
             display: grid;
-            grid-template-columns: 230px 1fr;
-            gap: 28px;
+            grid-template-columns: 1fr 11rem;
             align-items: center;
-            padding: 30px;
+            gap: 2rem;
+            padding: 3rem 0;
         }
-
-        .hero img {
-            width: 230px;
-            aspect-ratio: 4 / 5;
-            object-fit: cover;
-            border-radius: 16px;
-            box-shadow: 0 8px 20px rgba(17, 24, 39, 0.18);
-        }
-
-        h1 {
-            margin: 0;
-            font-size: clamp(1.9rem, 2.9vw, 2.5rem);
-            line-height: 1.25;
-            letter-spacing: -0.01em;
-        }
-
-        .subtitle {
-            margin: 10px 0 0;
-            color: var(--muted);
-            font-size: 1rem;
-        }
-
-        .links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 16px;
-        }
-
-        .links a {
-            display: inline-flex;
-            align-items: center;
-            background: var(--accent-soft);
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-            padding: 8px 12px;
-            border-radius: 999px;
-            border: 1px solid #bfdbfe;
-            transition: transform 0.16s ease, box-shadow 0.16s ease;
-        }
-
-        .links a:hover,
-        .links a:focus-visible {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(29, 78, 216, 0.18);
-            outline: none;
-        }
-
-        .contact {
-            margin-top: 12px;
-            color: var(--muted);
-            font-size: 0.96rem;
-        }
-
-        .content {
-            display: grid;
-            gap: 16px;
-            margin-top: 22px;
-        }
-
-        section {
-            padding: 22px 26px;
-        }
-
-        h2 {
-            margin: 0 0 8px;
-            color: #0f3ea8;
-            font-size: 1.2rem;
-        }
-
-        ul {
-            margin: 0;
-            padding-left: 20px;
-        }
-
-        li + li {
-            margin-top: 4px;
-        }
-
-        footer {
-            margin-top: 18px;
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 780px) {
-            .page {
-                margin: 24px auto;
-            }
-
-            .hero {
-                grid-template-columns: 1fr;
-                justify-items: center;
-                text-align: center;
-                padding: 24px;
-            }
-
-            .hero img {
-                width: min(240px, 72vw);
-            }
-
-            .links {
-                justify-content: center;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                transition: none !important;
-            }
+        img { width: 100%; height: auto; display: block; }
+        h1, h2 { font-family: Georgia, serif; font-weight: 500; margin: 0; line-height: 1.15; }
+        h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); }
+        h1 span { font-size: .53em; margin-left: .3em; color: var(--muted); white-space: nowrap; }
+        p { margin: 0; }
+        .role { font-weight: 600; font-size: 1.1rem; margin-top: .7rem; }
+        .links { display: flex; flex-wrap: wrap; gap: .5rem 1.35rem; margin-top: 1rem; }
+        section { border-top: 1px solid var(--rule); padding: 1.8rem 0 2rem; }
+        h2 { font-size: 1.8rem; margin-bottom: 1rem; }
+        .research { font: 1.23rem/1.6 Georgia, serif; }
+        ol { margin: 0; padding: 0; list-style: none; }
+        li { display: grid; grid-template-columns: 4rem 1fr; gap: .5rem; }
+        li + li { margin-top: 1.45rem; }
+        time { color: var(--link); font-variant-numeric: tabular-nums; }
+        h3 { margin: 0 0 .25rem; line-height: 1.45; font-size: 1.06rem; font-weight: 600; }
+        li p, .education { color: var(--muted); }
+        li a { white-space: nowrap; }
+        .education p + p { margin-top: .65rem; }
+        @media (max-width: 39rem) {
+            header { grid-template-columns: 1fr; gap: 1rem; padding: 2rem 0; }
+            img { grid-row: 1; width: 7.5rem; }
+            .links { column-gap: 1rem; }
+            li { grid-template-columns: 1fr; gap: .15rem; }
         }
     </style>
 </head>
 <body>
-    <main class="page">
-        <header class="hero">
-            <img src="photo.svg" alt="Portrait of Hao Li" loading="lazy" decoding="async">
-            <div>
-                <h1>Hao Li</h1>
-                <p class="subtitle">Research Assistant Professor · Department of Applied Mathematics · The Hong Kong Polytechnic University</p>
-                <div class="links">
-                    <a href="https://www.polyu.edu.hk/ama/people/academic-staff/dr-li-hao/" target="_blank" rel="noopener noreferrer">PolyU Profile</a>
-                    <a href="https://scholar.google.com/citations?user=bXakkPIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-                </div>
-                <p class="contact">Contact: <a href="mailto:hao94.li@polyu.edu.hk">hao94.li@polyu.edu.hk</a></p>
+<main>
+    <header>
+        <div>
+            <h1>Hao Li <span lang="zh-Hans">李浩</span></h1>
+            <p class="role">Research Assistant Professor</p>
+            <p>Department of Applied Mathematics<br>The Hong Kong Polytechnic University</p>
+            <div class="links">
+                <a href="mailto:hao94.li@polyu.edu.hk">hao94.li@polyu.edu.hk</a>
+                <a href="https://www.polyu.edu.hk/ama/people/academic-staff/dr-li-hao/">PolyU profile</a>
+                <a href="https://scholar.google.com/citations?user=bXakkPIAAAAJ">Google Scholar</a>
             </div>
-        </header>
-
-        <div class="content">
-            <section>
-                <h2>Background</h2>
-                <ul>
-                    <li>Ph.D. in Applied Mathematics, Purdue University (2016–2021), Advisor: Prof. Xiangxiong Zhang.</li>
-                    <li>B.S. in Mathematics, University of Science and Technology of China (2012–2016).</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>Research Interests</h2>
-                <ul>
-                    <li>Machine learning, numerical analysis, and scientific computing.</li>
-                    <li>Structure-preserving numerical methods for PDEs.</li>
-                    <li>Hyperbolic conservation laws.</li>
-                </ul>
-            </section>
         </div>
-
-        <footer>© Hao Li</footer>
-    </main>
+        <img src="photo.svg" width="920" height="1150" alt="Portrait of Hao Li">
+    </header>
+    <section>
+        <h2>Research</h2>
+        <p class="research">I develop and analyze numerical methods for partial differential equations. My work focuses on structure-preserving discretizations, multiscale finite element methods, and physics-informed machine learning for hyperbolic conservation laws.</p>
+    </section>
+    <section>
+        <h2>Selected papers</h2>
+        <ol>
+            <li>
+                <time datetime="2026">2026</time>
+                <div>
+                    <h3>A neural network method for scalar conservation laws with convergence rates for shock waves</h3>
+                    <p>Jiachuan Cao, Buyang Li, and Hao Li</p>
+                    <p>Preprint · <a href="https://arxiv.org/abs/2604.27458">arXiv:2604.27458</a></p>
+                </div>
+            </li>
+            <li>
+                <time datetime="2026">2026</time>
+                <div>
+                    <h3>Stable localized orthogonal decomposition in Raviart–Thomas spaces</h3>
+                    <p>Patrick Henning, Hao Li, and Timo Sprekeler</p>
+                    <p><cite>IMA Journal of Numerical Analysis</cite> · <a href="https://doi.org/10.1093/imanum/drag048">DOI</a> · <a href="https://arxiv.org/abs/2504.18322">arXiv:2504.18322</a></p>
+                </div>
+            </li>
+            <li>
+                <time datetime="2025">2025</time>
+                <div>
+                    <h3>A monotone <i>Q</i><sup>1</sup> finite element method for anisotropic elliptic equations</h3>
+                    <p>Hao Li and Xiangxiong Zhang</p>
+                    <p><cite>Beijing Journal of Pure and Applied Mathematics</cite> · <a href="https://doi.org/10.4310/BPAM.250414233812">DOI</a> · <a href="https://arxiv.org/abs/2310.16274">arXiv:2310.16274</a></p>
+                </div>
+            </li>
+            <li>
+                <time datetime="2024">2024</time>
+                <div>
+                    <h3>A high order accurate bound-preserving compact finite difference scheme for two-dimensional incompressible flow</h3>
+                    <p>Hao Li and Xiangxiong Zhang</p>
+                    <p><cite>Communications on Applied Mathematics and Computation</cite> · <a href="https://doi.org/10.1007/s42967-022-00227-9">DOI</a> · <a href="https://arxiv.org/abs/2310.16171">arXiv:2310.16171</a></p>
+                </div>
+            </li>
+        </ol>
+    </section>
+    <section class="education">
+        <h2>Education</h2>
+        <p>Ph.D. in Applied Mathematics, Purdue University (2016–2021)<br>Advisor: Prof. Xiangxiong Zhang</p>
+        <p>B.S. in Mathematics, University of Science and Technology of China (2012–2016)</p>
+    </section>
+</main>
 </body>
 </html>
